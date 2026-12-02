@@ -21,28 +21,45 @@ class _WeatherState extends State<Weather> {
 
   // Country selected in the list (Morocco by default)
   Country _selected = countries.firstWhere((c) => c.code == 'MA');
+  late City _city = _selected.cities.first;
+
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Uri get _url => Uri.https('api.openweathermap.org', '/data/2.5/weather', {
-        'q': '${_selected.city},${_selected.code}',
+        'lat': '${_city.lat}',
+        'lon': '${_city.lon}',
         'appid': 'cf532cd2aced266e16de172022b99f79',
         'units': 'metric',
       });
 
   void _selectCountry(Country? country) {
     if (country == null) return;
+    _selected = country;
+    _selectCity(country.cities.first);
+  }
+
+  void _selectCity(City? city) {
+    if (city == null) return;
+    _searchController.clear(); // ready for the next search
     setState(() {
-      _selected = country;
-      // Clear the values of the previous country
+      _city = city;
+      // Clear the values of the previous city
       _counrty = _temp = _pres = _hum = null;
     });
     _getWeatherData();
   }
 
   void _getWeatherData() {
-    final requested = _selected;
+    final requested = _city;
     http.get(_url).then((response) {
-      // Ignore the answer if the page was closed or another country was chosen
-      if (!mounted || requested != _selected) return;
+      // Ignore the answer if the page was closed or another city was chosen
+      if (!mounted || requested != _city) return;
       if (response.statusCode != 200) {
         throw Exception('Erreur ${response.statusCode}');
       }
@@ -60,11 +77,23 @@ class _WeatherState extends State<Weather> {
       });
     }).catchError((onError) {
       debugPrint('$onError');
-      if (!mounted || requested != _selected) return;
+      if (!mounted || requested != _city) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Impossible de charger la météo')),
       );
     });
+  }
+
+  // Lowercase without accents, so that "fes" finds "Fès"
+  String _normalize(String text) {
+    const accents = 'àâäáãçéèêëíîïóôöõúùûü';
+    const letters = 'aaaaaceeeeiiioooouuuu';
+    return text
+        .trim()
+        .toLowerCase()
+        .split('')
+        .map((c) => accents.contains(c) ? letters[accents.indexOf(c)] : c)
+        .join();
   }
 
   Widget _flag(Country country) {
@@ -124,8 +153,29 @@ class _WeatherState extends State<Weather> {
                 onChanged: _selectCountry,
               ),
               SizedBox(height: 15),
+              // Search bar for the cities of the selected country
+              DropdownMenu<City>(
+                key: ValueKey(_selected.code),
+                controller: _searchController,
+                expandedInsets: EdgeInsets.zero,
+                menuHeight: 300,
+                enableFilter: true,
+                requestFocusOnTap: true,
+                leadingIcon: const Icon(Icons.search),
+                label: const Text('Rechercher une ville'),
+                filterCallback: (entries, filter) => entries
+                    .where((e) =>
+                        _normalize(e.label).contains(_normalize(filter)))
+                    .toList(),
+                dropdownMenuEntries: _selected.cities
+                    .map((city) =>
+                        DropdownMenuEntry<City>(value: city, label: city.name))
+                    .toList(),
+                onSelected: _selectCity,
+              ),
+              SizedBox(height: 15),
               Text(
-                'Ville : ${_selected.city}',
+                'Ville : ${_city.name}',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 35, color: Colors.green),
               ),
