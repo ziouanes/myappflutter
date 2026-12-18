@@ -58,7 +58,11 @@ flutter pub get
 
 ### Configuration
 
-The weather request is built in `lib/pages/Weather.page.dart` (the `_url` getter). Set the `appid` query parameter to your own OpenWeatherMap API key.
+The weather request is built in `lib/pages/Weather.page.dart` (the `_url` getter). The OpenWeatherMap API key is not stored in the code; pass your own key when you run or build the app:
+
+```bash
+flutter run --dart-define=OPENWEATHER_API_KEY=your_key
+```
 
 ### Run
 

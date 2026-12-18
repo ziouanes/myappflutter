@@ -5,6 +5,10 @@ import 'package:http/http.dart' as http;
 
 import '../data/countries.dart';
 
+// OpenWeatherMap API key, passed at build time:
+// flutter run --dart-define=OPENWEATHER_API_KEY=your_key
+const String _apiKey = String.fromEnvironment('OPENWEATHER_API_KEY');
+
 class Weather extends StatefulWidget {
   const Weather({super.key});
 
@@ -34,7 +38,7 @@ class _WeatherState extends State<Weather> {
   Uri get _url => Uri.https('api.openweathermap.org', '/data/2.5/weather', {
         'lat': '${_city.lat}',
         'lon': '${_city.lon}',
-        'appid': 'cf532cd2aced266e16de172022b99f79',
+        'appid': _apiKey,
         'units': 'metric',
       });
 
