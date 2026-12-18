@@ -1,19 +1,79 @@
-# aaaa
+# Demo Flutter
 
-A new Flutter project created with FlutLab - https://flutlab.io
+A multi-page Flutter demo app with a home menu, a simple calculator, an image demo page and a weather page that fetches live conditions from the OpenWeatherMap API for cities in 20 countries.
+
+## Features
+
+- **Home**: menu of cards that open the other pages through named routes
+- **Calculs**: enter two numbers and add, subtract, divide or multiply them
+- **Media**: displays a local image asset (`images/logo.png`) and an image loaded from the network
+- **Weather**:
+  - choose a country from a dropdown with its flag (Morocco is selected by default)
+  - search and pick a city of that country; the search ignores accents (for example, "fes" finds "Fès")
+  - shows the city, country code, temperature (°C), pressure (hPa) and humidity (%)
+  - refresh button to reload the current data, and an error message if the request fails
+- Country and city data (names and coordinates) stored locally in `lib/data/countries.dart`
+
+The interface labels on the weather page are in French.
+
+## Tech Stack
+
+- Flutter (SDK constraint `>=3.41.0`) and Dart (`^3.11.0`)
+- Material Design widgets
+- `http` package for the REST call to OpenWeatherMap
+- `flutter_lints` for static analysis
+- Country flags loaded from flagsapi.com
+
+## Project Structure
+
+```
+lib/
+├── main.dart              # MaterialApp and route table (/home, /calcule, /media, /weather)
+├── data/
+│   └── countries.dart     # Country and City models with coordinates
+└── pages/
+    ├── home.page.dart
+    ├── calculs.page.dart
+    ├── media.page.dart
+    ├── Weather.page.dart
+    └── test.dart          # Standalone calculator prototype
+images/
+└── logo.png
+```
+
+Platform folders for Android, iOS, web and Windows are included.
 
 ## Getting Started
 
-A few resources to get you started if this is your first Flutter project:
+### Prerequisites
 
-- https://flutter.dev/docs/get-started/codelab
-- https://flutter.dev/docs/cookbook
+- Flutter SDK 3.41 or newer
+- An OpenWeatherMap API key for the weather page
 
-For help getting started with Flutter, view our
-https://flutter.dev/docs, which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Installation
 
-## Getting Started: FlutLab - Flutter Online IDE
+```bash
+flutter pub get
+```
 
-- How to use FlutLab? Please, view our https://flutlab.io/docs
-- Join the discussion and conversation on https://flutlab.io/residents
+### Configuration
+
+The weather request is built in `lib/pages/Weather.page.dart` (the `_url` getter). Set the `appid` query parameter to your own OpenWeatherMap API key.
+
+### Run
+
+```bash
+flutter run
+```
+
+To run in a browser:
+
+```bash
+flutter run -d chrome
+```
+
+## Usage
+
+1. The app opens on the **Home** page.
+2. Tap **Calculs**, **Media** or **Weather** to open a page; use the back arrow to return.
+3. On the **Weather** page, select a country, then type or choose a city to load its current weather. Tap the refresh button to reload.
