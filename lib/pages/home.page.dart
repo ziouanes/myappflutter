@@ -36,11 +36,13 @@ class Home extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(15),
-        child: Column(
+        child: ListView(
           children: [
             carte(context, Icons.calculate_outlined, 'Calculs', '/calcule'),
             carte(context, Icons.image, 'Media', '/media'),
             carte(context, Icons.wb_sunny_outlined, 'Weather', '/weather'),
+            carte(context, Icons.school, 'Students', '/students'),
+            carte(context, Icons.menu_book, 'Courses', '/courses'),
           ],
         ),
       ),

@@ -1,0 +1,7 @@
+# Used by "flutter run -d chrome".
+# WildFly sends no CORS headers, so Chrome would block direct calls to it.
+# The Flutter dev server forwards these requests to WildFly instead.
+server:
+  proxy:
+    - target: "http://localhost:8080/"
+      prefix: "/projetWildfly/"
