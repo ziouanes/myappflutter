@@ -4,7 +4,7 @@ import 'pages/calculs.page.dart';
 import 'pages/courses.page.dart';
 import 'pages/media.page.dart';
 import 'pages/students.page.dart';
-import 'pages/weather.page.dart';
+import 'pages/Weather.page.dart';
 
 void main() => runApp(const MyApp());
 
